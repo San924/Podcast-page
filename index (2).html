@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Overhaul Tree Service — Professional Tree Removal & Trimming in West Michigan. Family owned. 24/7 emergency support. Fair pricing. Call (616) 450-8613." />
+  <title>Overhaul Tree Service | Tree Removal & Trimming — West Michigan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:       #0d0d0d;
+      --black-mid:   #1a1a1a;
+      --black-soft:  #2d2d2d;
+      --red:         #d91b1b;
+      --red-dark:    #b01515;
+      --red-light:   #f02020;
+      --white:       #ffffff;
+      --off-white:   #f5f5f5;
+      --gray-light:  #ececec;
+      --gray:        #6b6b6b;
+      --font:        'Montserrat', sans-serif;
+      --radius:      4px;
+      --shadow-sm:   0 2px 10px rgba(0,0,0,.10);
+      --shadow-md:   0 5px 24px rgba(0,0,0,.15);
+      --shadow-red:  0 5px 22px rgba(217,27,27,.40);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--black); background: var(--off-white); overflow-x: hidden; }
+    img  { display: block; width: 100%; object-fit: cover; }
+    a    { text-decoration: none; color: inherit; }
+
+    /* ─── EMERGENCY BAR ────────────────────────────────────── */
+    #emergency-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      background: var(--red);
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+    }
+
+    .emergency-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--white);
+      font-size: clamp(12px, 3.2vw, 15px);
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .emergency-link svg {
+      width: 17px; height: 17px; fill: var(--white); flex-shrink: 0;
+      animation: ring 2.6s ease-in-out infinite;
+    }
+
+    @keyframes ring {
+      0%,100% { transform: rotate(0); }
+      8%       { transform: rotate(-16deg); }
+      18%      { transform: rotate(16deg); }
+      26%      { transform: rotate(-9deg); }
+      34%      { transform: rotate(0); }
+    }
+
+    /* ─── HEADER ───────────────────────────────────────────── */
+    #site-header {
+      position: sticky;
+      top: 46px;
+      z-index: 1000;
+      background: var(--black);
+      height: 64px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 18px rgba(0,0,0,.45);
+    }
+
+    .header-logo {
+      font-size: clamp(13px, 3.2vw, 18px);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -.3px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      max-width: 54%;
+    }
+
+    .header-logo span { color: var(--red); }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--red);
+      color: var(--white);
+      font-size: clamp(11px, 2.6vw, 13px);
+      font-weight: 800;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      border: 2px solid var(--red-dark);
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+      box-shadow: var(--shadow-red);
+    }
+
+    .btn-header:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-header svg   { width: 14px; height: 14px; fill: var(--white); }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: clamp(520px, 84vh, 780px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://loremflickr.com/1200/800/arborist,tree');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(.28) grayscale(.3);
+    }
+
+    /* hard black vignette bottom */
+    .hero-vignette {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg,
+        rgba(0,0,0,.15) 0%,
+        rgba(0,0,0,.55) 60%,
+        rgba(0,0,0,.92) 100%);
+    }
+
+    /* red stripe left edge */
+    .hero-stripe {
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 6px;
+      background: var(--red);
+    }
+
+    /* bottom cutout */
+    .hero-cut {
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 64px;
+      background: var(--off-white);
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 72px 24px 110px;
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* ── drop-in animation (tree dropping theme) ── */
+    .drop-1 { animation: dropIn .65s cubic-bezier(.22,1,.36,1) both; }
+    .drop-2 { animation: dropIn .65s .14s cubic-bezier(.22,1,.36,1) both; }
+    .drop-3 { animation: dropIn .65s .28s cubic-bezier(.22,1,.36,1) both; }
+    .drop-4 { animation: dropIn .65s .44s cubic-bezier(.22,1,.36,1) both; }
+    .drop-5 { animation: dropIn .65s .60s cubic-bezier(.22,1,.36,1) both; }
+
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-44px) scaleY(.92); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero-h1 {
+      font-size: clamp(32px, 7.5vw, 72px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.06;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 24px rgba(0,0,0,.6);
+    }
+
+    .hero-h1 em { font-style: normal; color: var(--red); }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 22px 0 40px;
+    }
+
+    .hero-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.22);
+      color: rgba(255,255,255,.9);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      padding: 7px 16px;
+      border-radius: 50px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-pill svg { width: 14px; height: 14px; fill: var(--red); flex-shrink: 0; }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--red);
+      color: var(--white);
+      font-size: clamp(17px, 4vw, 22px);
+      font-weight: 900;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      padding: clamp(16px, 3vw, 20px) clamp(30px, 6vw, 56px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-red), 0 0 0 0 rgba(217,27,27,.25);
+      transition: background .2s, transform .15s, box-shadow .2s;
+      animation: pulse-red 3s 1.4s ease-in-out infinite;
+    }
+
+    .btn-hero:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(217,27,27,.6);
+    }
+
+    .btn-hero svg { width: 22px; height: 22px; fill: var(--white); }
+
+    @keyframes pulse-red {
+      0%,100% { box-shadow: var(--shadow-red), 0 0 0 0 rgba(217,27,27,.25); }
+      50%      { box-shadow: var(--shadow-red), 0 0 0 16px rgba(217,27,27,0); }
+    }
+
+    /* ─── REVIEWS (TRUST BAR) ──────────────────────────────── */
+    #reviews {
+      background: var(--black);
+      padding: clamp(44px, 7vw, 72px) 20px;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .reviews-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .reviews-title {
+      font-size: clamp(22px, 4.5vw, 38px);
+      font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: -.5px;
+      line-height: 1.1;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 600px)  { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px)  { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .review-card {
+      background: var(--black-soft);
+      border: 1px solid rgba(255,255,255,.07);
+      border-top: 3px solid var(--red);
+      border-radius: 6px;
+      padding: 26px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 32px rgba(217,27,27,.22);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 4px;
+    }
+
+    .review-stars svg { width: 18px; height: 18px; fill: #f5c842; }
+
+    .review-text {
+      color: rgba(255,255,255,.82);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .review-text::before { content: '\201C'; }
+    .review-text::after  { content: '\201D'; }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .review-platform {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,.4);
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ─── SERVICES ─────────────────────────────────────────── */
+    #services {
+      background: var(--white);
+      padding: clamp(52px, 9vw, 96px) 20px;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .services-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .services-title {
+      font-size: clamp(24px, 5vw, 44px);
+      font-weight: 900;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: -.5px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .services-sub {
+      color: var(--gray);
+      font-size: clamp(14px, 2.3vw, 17px);
+      font-weight: 500;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .svc-card {
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      background: var(--off-white);
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .svc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+    .svc-img-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+
+    .svc-img-wrap img { height: 100%; transition: transform .55s ease; }
+    .svc-card:hover .svc-img-wrap img { transform: scale(1.07); }
+
+    /* red bar sweep on hover */
+    .svc-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+
+    .svc-card:hover .svc-img-wrap::after { transform: scaleX(1); }
+
+    .svc-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+    }
+
+    .svc-body {
+      padding: 26px 24px 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .svc-number {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .svc-name {
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 900;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: -.3px;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .svc-desc {
+      color: var(--gray);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 22px;
+    }
+
+    .svc-bullets {
+      list-style: none;
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .svc-bullets li {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .svc-bullets li::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--red);
+      border-radius: 1px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-svc {
+      align-self: flex-start;
+      background: var(--black);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      border: 2px solid var(--black);
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .btn-svc:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* ─── CTA BAND ─────────────────────────────────────────── */
+    #cta-band {
+      background: var(--red);
+      padding: clamp(48px, 8vw, 88px) 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* diagonal stripe texture */
+    #cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,.06) 0px,
+        rgba(0,0,0,.06) 1px,
+        transparent 1px,
+        transparent 14px
+      );
+    }
+
+    .cta-inner { position: relative; z-index: 1; }
+
+    .cta-title {
+      font-size: clamp(28px, 6vw, 56px);
+      font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .cta-sub {
+      color: rgba(255,255,255,.85);
+      font-size: clamp(15px, 2.5vw, 19px);
+      font-weight: 600;
+      margin-bottom: 36px;
+      line-height: 1.5;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn-cta-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      color: var(--red);
+      font-size: clamp(15px, 3.5vw, 20px);
+      font-weight: 900;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      padding: 17px 40px;
+      border-radius: var(--radius);
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 6px 28px rgba(0,0,0,.25);
+    }
+
+    .btn-cta-white:hover {
+      background: var(--off-white);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(0,0,0,.3);
+    }
+
+    .btn-cta-white svg { width: 20px; height: 20px; fill: var(--red); }
+
+    .btn-cta-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      font-size: clamp(14px, 3vw, 17px);
+      font-weight: 800;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      padding: 17px 32px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,.55);
+      transition: border-color .2s, background .2s;
+    }
+
+    .btn-cta-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,.12);
+    }
+
+    .btn-cta-outline svg { width: 18px; height: 18px; fill: var(--white); }
+
+    /* ─── FOOTER ───────────────────────────────────────────── */
+    #footer {
+      background: var(--black);
+      color: rgba(255,255,255,.65);
+      padding: clamp(44px, 7vw, 72px) 20px 28px;
+    }
+
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner { grid-template-columns: 1.6fr 1fr 1fr; }
+    }
+
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: -.3px;
+      margin-bottom: 10px;
+    }
+
+    .footer-logo span { color: var(--red); }
+
+    .footer-tagline {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.7;
+      margin-bottom: 22px;
+      max-width: 280px;
+    }
+
+    .footer-contact {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      transition: color .2s;
+    }
+
+    .footer-contact:hover { color: var(--red); }
+    .footer-contact svg   { width: 15px; height: 15px; fill: var(--red); flex-shrink: 0; }
+
+    .footer-emergency-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      margin-top: 8px;
+      transition: background .2s;
+    }
+
+    .footer-emergency-btn:hover { background: var(--red-dark); }
+    .footer-emergency-btn svg   { width: 14px; height: 14px; fill: var(--white); }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-list a {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,.6);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: color .2s;
+    }
+
+    .footer-list a::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+
+    .footer-list a:hover { color: var(--white); }
+
+    .footer-hr {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,.09);
+      margin: 36px auto 20px;
+      max-width: 1000px;
+    }
+
+    .footer-bottom {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,.38);
+      font-weight: 500;
+    }
+
+    .footer-bottom a { color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* ─── SCROLL REVEAL ────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       EMERGENCY BAR
+  ══════════════════════════════════════ -->
+  <div id="emergency-bar" role="banner">
+    <a class="emergency-link" href="tel:+16164508613" aria-label="24/7 Emergency: Tap to call (616) 450-8613">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      24/7 EMERGENCY: Tap to Call (616) 450-8613
+    </a>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <header id="site-header">
+    <div class="header-logo">
+      Overhaul<br><span>Tree Service</span>
+    </div>
+    <a class="btn-header" href="tel:+16164508613" aria-label="Get a free quote — call now">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15h8v2H8zm0-4h8v2H8z"/></svg>
+      Free Quote
+    </a>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-bg" role="img" aria-label="Professional arborist trimming a large tree"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-stripe" aria-hidden="true"></div>
+    <div class="hero-cut" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow drop-1">
+        West Michigan &bull; Family Owned
+      </div>
+      <h1 class="hero-h1 drop-2">
+        Professional<br><em>Tree Removal</em><br>&amp; Trimming
+      </h1>
+      <div class="hero-pills drop-3">
+        <span class="hero-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          Family Owned
+        </span>
+        <span class="hero-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          24/7 Emergency Support
+        </span>
+        <span class="hero-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          Fair Pricing
+        </span>
+      </div>
+      <a class="btn-hero drop-4" href="tel:+16164508613" aria-label="Get a free quote now">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15h8v2H8zm0-4h8v2H8z"/></svg>
+        Get a Free Quote
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       REVIEWS / TRUST BAR
+  ══════════════════════════════════════ -->
+  <section id="reviews" aria-label="Customer reviews">
+    <div class="reviews-header reveal">
+      <p class="reviews-eyebrow">Real Customers. Real Results.</p>
+      <h2 class="reviews-title">What West Michigan<br>Is Saying</h2>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="review-card reveal" style="transition-delay:.08s">
+        <div class="review-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="review-text">Incredibly professional and fast. They removed a massive oak that had been worrying us for years. Left the yard completely clean. Couldn't have asked for better service.</p>
+        <div class="review-author">
+          <div class="review-avatar">DK</div>
+          <div>
+            <p class="review-name">Daniel K.</p>
+            <p class="review-platform">Google Review &#10003; Verified</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal" style="transition-delay:.18s">
+        <div class="review-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="review-text">Called them at 9pm after a storm knocked a huge limb onto my fence. They were out first thing the next morning. Fair price, no surprises. These guys are the real deal.</p>
+        <div class="review-author">
+          <div class="review-avatar">RH</div>
+          <div>
+            <p class="review-name">Ron H.</p>
+            <p class="review-platform">Google Review &#10003; Verified</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal" style="transition-delay:.28s">
+        <div class="review-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="review-text">Used Overhaul for trimming six overgrown trees in my backyard. The crew was efficient, safe, and respectful of my property. Will absolutely hire again. Highly recommend.</p>
+        <div class="review-author">
+          <div class="review-avatar">JF</div>
+          <div>
+            <p class="review-name">James F.</p>
+            <p class="review-platform">Google Review &#10003; Verified</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SERVICES
+  ══════════════════════════════════════ -->
+  <section id="services" aria-label="Our services">
+    <div class="services-header reveal">
+      <p class="services-eyebrow">What We Do</p>
+      <h2 class="services-title">Expert Tree Care<br>in West Michigan</h2>
+      <p class="services-sub">From high-risk trimming to full removal, our trained crew handles every job with precision, safety, and a clean finish.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Card 1 -->
+      <article class="svc-card reveal" style="transition-delay:.1s">
+        <div class="svc-img-wrap">
+          <img src="https://loremflickr.com/600/400/chainsaw" alt="Hazardous tree trimming with chainsaw" loading="lazy" />
+          <span class="svc-badge">Service 01</span>
+        </div>
+        <div class="svc-body">
+          <p class="svc-number">01 &mdash; Trimming</p>
+          <h3 class="svc-name">Hazardous Tree<br>Trimming</h3>
+          <p class="svc-desc">Overgrown or damaged branches are a serious liability. Our certified crew safely removes them — protecting your home, power lines, and family.</p>
+          <ul class="svc-bullets">
+            <li>Deadwood &amp; hazard branch removal</li>
+            <li>Crown thinning &amp; shaping</li>
+            <li>Powerline clearance</li>
+            <li>Full debris cleanup included</li>
+          </ul>
+          <a class="btn-svc" href="tel:+16164508613">Get a Quote</a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="svc-card reveal" style="transition-delay:.2s">
+        <div class="svc-img-wrap">
+          <img src="https://loremflickr.com/600/400/stump,removal" alt="Complete tree removal and stump service" loading="lazy" />
+          <span class="svc-badge">Service 02</span>
+        </div>
+        <div class="svc-body">
+          <p class="svc-number">02 &mdash; Removal</p>
+          <h3 class="svc-name">Complete Tree<br>Removal</h3>
+          <p class="svc-desc">Dead, diseased, or dangerously positioned trees need to come down the right way. We handle full removal from trunk to stump — safely and efficiently.</p>
+          <ul class="svc-bullets">
+            <li>Whole-tree takedown, any size</li>
+            <li>Stump grinding available</li>
+            <li>Emergency storm response</li>
+            <li>Residential &amp; commercial</li>
+          </ul>
+          <a class="btn-svc" href="tel:+16164508613">Get a Quote</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CTA BAND
+  ══════════════════════════════════════ -->
+  <section id="cta-band" aria-label="Call to action">
+    <div class="cta-inner reveal">
+      <h2 class="cta-title">Ready to Get<br>a Free Quote?</h2>
+      <p class="cta-sub">We answer every call. Most estimates delivered same&nbsp;day — no obligation.</p>
+      <div class="cta-actions">
+        <a class="btn-cta-white" href="tel:+16164508613" aria-label="Call (616) 450-8613 now">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          (616) 450-8613
+        </a>
+        <a class="btn-cta-outline" href="mailto:toddyonkers@gmail.com" aria-label="Email us">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Send an Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="footer-inner">
+
+      <div>
+        <p class="footer-logo">Overhaul <span>Tree Service</span></p>
+        <p class="footer-tagline">Family-owned tree removal &amp; trimming serving West Michigan. Fair pricing, professional results, and 24/7 emergency availability.</p>
+        <a class="footer-contact" href="tel:+16164508613">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          (616) 450-8613
+        </a>
+        <a class="footer-contact" href="mailto:toddyonkers@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          toddyonkers@gmail.com
+        </a>
+        <a class="footer-emergency-btn" href="tel:+16164508613">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          24/7 Emergency Line
+        </a>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Services</p>
+        <ul class="footer-list">
+          <li><a href="#services">Hazardous Tree Trimming</a></li>
+          <li><a href="#services">Complete Tree Removal</a></li>
+          <li><a href="#services">Emergency Storm Response</a></li>
+          <li><a href="#services">Stump Grinding</a></li>
+          <li><a href="#services">Crown Thinning</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Service Area</p>
+        <ul class="footer-list">
+          <li><a href="#">Grand Rapids, MI</a></li>
+          <li><a href="#">Holland, MI</a></li>
+          <li><a href="#">Muskegon, MI</a></li>
+          <li><a href="#">Zeeland, MI</a></li>
+          <li><a href="#">West Michigan Area</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="footer-hr" />
+
+    <div class="footer-bottom">
+      <span>&copy; 2025 Overhaul Tree Service &bull; West Michigan &bull; All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;&bull;&nbsp; <a href="#">Sitemap</a></span>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       SCROLL REVEAL
+  ══════════════════════════════════════ -->
+  <script>
+    (function () {
+      'use strict';
+      var els = document.querySelectorAll('.reveal');
+      function check () {
+        var h = window.innerHeight;
+        els.forEach(function (el) {
+          if (el.getBoundingClientRect().top < h - 50) el.classList.add('visible');
+        });
+      }
+      check();
+      window.addEventListener('scroll', check, { passive: true });
+    })();
+  </script>
+</body>
+</html>
